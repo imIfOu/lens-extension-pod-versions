@@ -47,7 +47,11 @@ export default class PodVersionsExtension extends Renderer.LensExtension {
     {
       kind: "Pod",
       apiVersions: ["v1"],
-      priority: 10,
+      // Lens renders detail items by ascending orderNumber, computed as
+      // 300 - priority; built-in items sit at orderNumber 10. A priority
+      // of 295 puts this section first (orderNumber 5) instead of buried
+      // at the very bottom of the pod details drawer.
+      priority: 295,
       components: {
         // The base registration types Details for any KubeObject, so the
         // props are typed with the base KubeObject here; `kind: "Pod"`
