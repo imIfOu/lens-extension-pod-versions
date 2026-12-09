@@ -1,6 +1,6 @@
 import { Renderer } from "@k8slens/extensions";
 import { observer } from "mobx-react";
-import { observable } from "mobx";
+import { observable, makeObservable } from "mobx";
 import React from "react";
 import { ContainerVersionsTable, containersOfPod } from "./container-versions-table";
 import { parseImageReference } from "./image-ref";
@@ -88,6 +88,15 @@ const tdStyle: React.CSSProperties = {
  */
 @observer
 export class PodVersionsPage extends React.Component<{ extension: Renderer.LensExtension }> {
+  // MobX 6 requires makeObservable(this) for @observable fields to be
+  // reactive. Without it the fields stay plain: the page never leaves
+  // "Loading pods…" and the namespace picker never opens. Lens runs
+  // MobX with enforceActions: "never", so plain assignments are fine.
+  constructor(props: { extension: Renderer.LensExtension }) {
+    super(props);
+    makeObservable(this);
+  }
+
   @observable private pods: Pod[] = [];
   @observable private loading = true;
   @observable private error = "";

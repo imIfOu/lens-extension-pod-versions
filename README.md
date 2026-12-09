@@ -1,4 +1,4 @@
-# lens-extension-pod-versions
+# @imifou/lens-extension-pod-versions
 
 An [OpenLens](https://github.com/lensapp/lens) extension that puts container
 image versions front and center on the Pods screen.
@@ -24,9 +24,11 @@ supported extension points instead:
    the top of the drawer.
 2. **Pods list status** (`kubeObjectStatusTexts`, kind `Pod`,
    apiVersions `["v1"]`) — in the native Pods list, each pod carries a
-   status indicator next to its status icon: a warning when one of its
-   containers uses a floating `latest` tag (the tooltip names it), the
-   version tag(s) otherwise.
+   status indicator next to its status icon. Hovering it shows one line
+   per container with the short image name and the version, e.g.
+   `catalog-api-helper 0.209.0` (a warning when the container floats on
+   a `latest` tag, a short digest when it is pinned by digest without a
+   tag).
 3. **Cluster page "Pods · Versions"** (`clusterPages` +
    `clusterPageMenus`) — a page in the cluster sidebar listing every pod
    of the active cluster with its containers' image versions, with a
@@ -39,13 +41,40 @@ supported extension points instead:
 Requires OpenLens 6.5 or later (extension API `@k8slens/extensions`
 `^6.5`).
 
-1. Build the extension (see below) or download a release.
-2. Copy the whole extension folder into the Lens extensions directory:
-   - macOS: `~/Library/Application Support/Lens/extensions/`
-   - Linux: `~/.config/Lens/extensions/`
-   - Windows: `%APPDATA%\Lens\extensions\`
-3. Restart OpenLens (or go to **Lens → Extensions** and enable
-   `@imifou/lens-extension-pod-versions`).
+**From npm (recommended):** in Lens, go to **Lens → Extensions** and
+paste the package name in the install field:
+
+```
+@imifou/lens-extension-pod-versions
+```
+
+Lens installs it from the npm registry, the same way as
+`@alebcay/openlens-node-pod-menu` or `@nevalla/kube-resource-map`.
+Then restart OpenLens if the extension does not show up right away.
+
+> If you previously installed the unscoped `lens-extension-pod-versions`
+> (versions 0.1.0–0.1.2), uninstall it first: the scoped package is the
+> same extension under its new name, and keeping both would register
+> everything twice.
+
+**Manual install (fallback):** download a release `.tgz`, extract it
+into the Lens extensions directory, then restart OpenLens (or go to
+**Lens → Extensions** and enable `@imifou/lens-extension-pod-versions`):
+
+- macOS: `~/Library/Application Support/OpenLens/node_modules/`
+- Linux: `~/.config/Lens/node_modules/`
+- Windows: `%APPDATA%\Lens\node_modules\`
+
+```bash
+cd "/Users/florian/Library/Application Support/OpenLens/node_modules"
+curl -L -o /tmp/lens-pod-versions.tgz https://github.com/imIfOu/lens-extension-pod-versions/releases/download/v0.1.3/imifou-lens-extension-pod-versions-0.1.3.tgz
+mkdir -p lens-extension-pod-versions
+tar -xzf /tmp/lens-pod-versions.tgz -C lens-extension-pod-versions --strip-components=1
+```
+
+> The URL install field in Lens 6.5.2 sometimes leaves the extension
+> folder empty (the extension shows as installed but nothing loads);
+> the manual extraction above is the reliable workaround.
 
 ## Build from source
 
@@ -87,7 +116,7 @@ npm test
 │   ├── container-versions-table.tsx  # Shared versions table + tag badges
 │   ├── pod-versions-page.tsx         # "Pods · Versions" cluster page
 │   ├── pod-details-item.tsx          # Pod details drawer section
-│   └── pod-status-text.ts            # Version summary for the Pods list status
+│   ├── pod-status-text.ts            # Per-container status lines for the Pods list
 ├── test/
 │   ├── image-ref.test.js    # Parser unit tests (node:test)
 │   └── pod-status-text.test.js  # Status summary unit tests (node:test)

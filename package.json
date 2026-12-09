@@ -1,7 +1,7 @@
 {
-  "name": "lens-extension-pod-versions",
+  "name": "@imifou/lens-extension-pod-versions",
   "publisher": "imifou",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "OpenLens extension that highlights container image versions on the Pods screen",
   "license": "MIT",
   "homepage": "https://github.com/imIfOu/lens-extension-pod-versions",
