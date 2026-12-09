@@ -50,7 +50,7 @@ quit OpenLens and install it manually with this terminal command
 `%APPDATA%\Lens\node_modules\`):
 
 ```bash
-cd "/Users/florian/Library/Application Support/OpenLens/node_modules"
+cd "$HOME/Library/Application Support/OpenLens/node_modules"
 rm -rf lens-extension-pod-versions @imifou/lens-extension-pod-versions
 curl -L -o /tmp/lens-pod-versions.tgz https://github.com/imIfOu/lens-extension-pod-versions/releases/download/v0.1.4/lens-extension-pod-versions-0.1.4.tgz
 mkdir lens-extension-pod-versions
