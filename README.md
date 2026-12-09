@@ -38,42 +38,29 @@ supported extension points instead:
 
 ## Install
 
-Requires OpenLens 6.5 or later (extension API `@k8slens/extensions`
-`^6.5`).
+Requires OpenLens 6.5 or later.
 
-**From npm (recommended):** in Lens, go to **Lens → Extensions** and
-paste the package name in the install field:
+**From npm:** in Lens, go to **Lens → Extensions** and paste
+`lens-extension-pod-versions` in the install field, then restart
+OpenLens.
 
-```
-lens-extension-pod-versions
-```
-
-Lens installs it from the npm registry, the same way as
-`@alebcay/openlens-node-pod-menu` or `@nevalla/kube-resource-map`.
-Then restart OpenLens if the extension does not show up right away.
-
-> If you manually installed 0.1.3 (published briefly as the scoped
-> `@imifou/lens-extension-pod-versions`), remove that folder first:
-> keeping both would register everything twice.
-
-**Manual install (fallback):** download a release `.tgz`, extract it
-into the Lens extensions directory, then restart OpenLens (or go to
-**Lens → Extensions** and enable `lens-extension-pod-versions`):
-
-- macOS: `~/Library/Application Support/OpenLens/node_modules/`
-- Linux: `~/.config/Lens/node_modules/`
-- Windows: `%APPDATA%\Lens\node_modules\`
+**If that doesn't work** (the extension shows up but nothing loads),
+quit OpenLens and install it manually with this terminal command
+(macOS — Linux: `~/.config/Lens/node_modules/`, Windows:
+`%APPDATA%\Lens\node_modules\`):
 
 ```bash
 cd "/Users/florian/Library/Application Support/OpenLens/node_modules"
+rm -rf lens-extension-pod-versions @imifou/lens-extension-pod-versions
 curl -L -o /tmp/lens-pod-versions.tgz https://github.com/imIfOu/lens-extension-pod-versions/releases/download/v0.1.4/lens-extension-pod-versions-0.1.4.tgz
-mkdir -p lens-extension-pod-versions
+mkdir lens-extension-pod-versions
 tar -xzf /tmp/lens-pod-versions.tgz -C lens-extension-pod-versions --strip-components=1
+ls lens-extension-pod-versions/dist
 ```
 
-> The URL install field in Lens 6.5.2 sometimes leaves the extension
-> folder empty (the extension shows as installed but nothing loads);
-> the manual extraction above is the reliable workaround.
+The last command should list `main.js` and `renderer.js`. Restart
+OpenLens — the "Pods · Versions" page is at the bottom of the cluster
+sidebar.
 
 ## Build from source
 
