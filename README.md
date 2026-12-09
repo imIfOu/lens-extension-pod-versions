@@ -14,17 +14,25 @@ image repository and the version tag, with the tag highlighted:
 ## What it adds in Lens
 
 The Lens extension API does not let an extension rewrite the columns of
-the built-in Pods list, so the versions are surfaced through the two
+the built-in Pods list, so the versions are surfaced through the
 supported extension points instead:
 
 1. **Pod details drawer** (`kubeObjectDetailItems`, kind `Pod`,
    apiVersions `["v1"]`) — open any pod from the Pods screen and a
    "Container image versions" section lists its containers and init
-   containers with their image and version tag.
-2. **Cluster page "Pods · Versions"** (`clusterPages` +
+   containers with their image and version tag. It is shown first, at
+   the top of the drawer.
+2. **Pods list status** (`kubeObjectStatusTexts`, kind `Pod`,
+   apiVersions `["v1"]`) — in the native Pods list, each pod carries a
+   status indicator next to its status icon: a warning when one of its
+   containers uses a floating `latest` tag (the tooltip names it), the
+   version tag(s) otherwise.
+3. **Cluster page "Pods · Versions"** (`clusterPages` +
    `clusterPageMenus`) — a page in the cluster sidebar listing every pod
    of the active cluster with its containers' image versions, with a
-   text filter and a namespace filter.
+   text filter and a namespace picker. The picker is a dropdown with
+   checkboxes: tick several namespaces at once, search them, or use
+   "Select all" / "Clear" (no selection means all namespaces).
 
 ## Install
 
@@ -61,7 +69,7 @@ npm run dev
 > npm install --ignore-scripts
 > ```
 
-Run the unit tests (image reference parsing):
+Run the unit tests (image reference parsing and pod version status):
 
 ```bash
 npm test
@@ -78,9 +86,11 @@ npm test
 │   ├── image-ref.ts         # Container image reference parser
 │   ├── container-versions-table.tsx  # Shared versions table + tag badges
 │   ├── pod-versions-page.tsx         # "Pods · Versions" cluster page
-│   └── pod-details-item.tsx          # Pod details drawer section
+│   ├── pod-details-item.tsx          # Pod details drawer section
+│   └── pod-status-text.ts            # Version summary for the Pods list status
 ├── test/
-│   └── image-ref.test.js    # Parser unit tests (node:test)
+│   ├── image-ref.test.js    # Parser unit tests (node:test)
+│   └── pod-status-text.test.js  # Status summary unit tests (node:test)
 ├── webpack.config.js        # Dual main/renderer bundles, Lens externals
 └── tsconfig.json
 ```

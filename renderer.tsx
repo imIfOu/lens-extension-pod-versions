@@ -1,7 +1,10 @@
 import { Renderer } from "@k8slens/extensions";
+import type { KubeObject } from "@k8slens/kube-object";
 import React from "react";
 import { PodVersionsPage, PodVersionsIcon } from "./src/pod-versions-page";
 import { PodContainerVersions } from "./src/pod-details-item";
+import { containersOfPod } from "./src/container-versions-table";
+import { podVersionStatus } from "./src/pod-status-text";
 
 type Pod = Renderer.K8sApi.Pod;
 
@@ -59,6 +62,29 @@ export default class PodVersionsExtension extends Renderer.LensExtension {
         Details: (props: Renderer.Component.KubeObjectDetailsProps) => (
           <PodContainerVersions object={props.object as Pod} />
         ),
+      },
+    },
+  ];
+
+  kubeObjectStatusTexts = [
+    {
+      kind: "Pod",
+      apiVersions: ["v1"],
+      // Shows the pod's version summary next to its status icon in the
+      // native Pods list: a warning when a container uses `latest`, the
+      // version tag(s) otherwise. A dedicated "Version" column is not
+      // possible: the Lens 6.5 extension API exposes no column
+      // registration for object lists.
+      resolve: (object: KubeObject) => {
+        const status = podVersionStatus(containersOfPod(object as Pod));
+
+        return {
+          level:
+            status.level === "warning"
+              ? Renderer.K8sApi.KubeObjectStatusLevel.WARNING
+              : Renderer.K8sApi.KubeObjectStatusLevel.INFO,
+          text: status.text,
+        };
       },
     },
   ];
