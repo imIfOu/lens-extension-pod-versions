@@ -1,0 +1,101 @@
+# lens-extension-pod-versions
+
+An [OpenLens](https://github.com/lensapp/lens) extension that puts container
+image versions front and center on the Pods screen.
+
+For every pod, it shows — for each container **and** init container — the
+image repository and the version tag, with the tag highlighted:
+
+- 🟢 **Explicit tag** (e.g. `1.27.4`, `v2.0.1`) — a fixed, reproducible version.
+- 🟡 **`latest` (or no tag at all)** — a floating tag, flagged in amber
+  because the image behind it can change at any time.
+- 📌 **Digest-pinned** (`tag@sha256:…`) — immutable, shown as `tag · pinned`.
+
+## What it adds in Lens
+
+The Lens extension API does not let an extension rewrite the columns of
+the built-in Pods list, so the versions are surfaced through the two
+supported extension points instead:
+
+1. **Pod details drawer** (`kubeObjectDetailItems`, kind `Pod`,
+   apiVersions `["v1"]`) — open any pod from the Pods screen and a
+   "Container image versions" section lists its containers and init
+   containers with their image and version tag.
+2. **Cluster page "Pods · Versions"** (`clusterPages` +
+   `clusterPageMenus`) — a page in the cluster sidebar listing every pod
+   of the active cluster with its containers' image versions, with a
+   text filter and a namespace filter.
+
+## Install
+
+Requires OpenLens 6.5 or later (extension API `@k8slens/extensions`
+`^6.5`).
+
+1. Build the extension (see below) or download a release.
+2. Copy the whole extension folder into the Lens extensions directory:
+   - macOS: `~/Library/Application Support/Lens/extensions/`
+   - Linux: `~/.config/Lens/extensions/`
+   - Windows: `%APPDATA%\Lens\extensions\`
+3. Restart OpenLens (or go to **Lens → Extensions** and enable
+   `@imifou/lens-extension-pod-versions`).
+
+## Build from source
+
+```bash
+npm install
+npm run build   # outputs dist/main.js and dist/renderer.js
+```
+
+For development with rebuild on change:
+
+```bash
+npm run dev
+```
+
+> Note: `npm install` needs `--ignore-scripts` on machines where the
+> native `node-pty` dependency (pulled in by `@k8slens/extensions`)
+> cannot be built — it is only used by the Lens terminal at runtime,
+> not by this extension's build:
+>
+> ```bash
+> npm install --ignore-scripts
+> ```
+
+Run the unit tests (image reference parsing):
+
+```bash
+npm test
+```
+
+## Project layout
+
+```
+.
+├── main.ts                  # Main-process entry point (minimal)
+├── renderer.tsx             # Renderer extension: registers the pages and
+│                            # the Pod detail item
+├── src/
+│   ├── image-ref.ts         # Container image reference parser
+│   ├── container-versions-table.tsx  # Shared versions table + tag badges
+│   ├── pod-versions-page.tsx         # "Pods · Versions" cluster page
+│   └── pod-details-item.tsx          # Pod details drawer section
+├── test/
+│   └── image-ref.test.js    # Parser unit tests (node:test)
+├── webpack.config.js        # Dual main/renderer bundles, Lens externals
+└── tsconfig.json
+```
+
+## How it works
+
+- The renderer extension uses the public Lens extension API
+  (`Renderer.LensExtension` from `@k8slens/extensions`).
+- Pods are read for the active cluster with `Renderer.K8sApi.podsApi.list()`;
+  containers come from `Pod.getContainers()` and init containers from
+  `Pod.getInitContainers()`.
+- Image references are parsed locally (`src/image-ref.ts`, Docker
+  reference format: `[registry/]repository[:tag][@digest]`), so no
+  extra network call is needed.
+
+## License
+
+MIT

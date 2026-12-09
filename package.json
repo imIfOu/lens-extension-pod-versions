@@ -1,0 +1,33 @@
+{
+  "name": "lens-extension-pod-versions",
+  "publisher": "imifou",
+  "version": "0.1.0",
+  "description": "OpenLens extension that highlights container image versions on the Pods screen",
+  "license": "MIT",
+  "homepage": "https://github.com/imIfOu/lens-extension-pod-versions",
+  "engines": {
+    "node": ">=18",
+    "lens": "6.5"
+  },
+  "main": "dist/main.js",
+  "renderer": "dist/renderer.js",
+  "scripts": {
+    "build": "webpack --config webpack.config.js",
+    "dev": "npm run build -- --watch",
+    "test": "tsc src/image-ref.ts --outDir dist-test --module commonjs --target ES2020 --skipLibCheck && node --test test/image-ref.test.js"
+  },
+  "devDependencies": {
+    "@k8slens/extensions": "^6.5.2",
+    "@types/node": "^20.11.0",
+    "@types/react": "^17.0.94",
+    "@types/react-dom": "^17.0.26",
+    "mobx": "^6.12.0",
+    "mobx-react": "^7.6.0",
+    "react": "^17.0.2",
+    "react-dom": "^17.0.2",
+    "ts-loader": "^9.5.1",
+    "typescript": "^5.4.0",
+    "webpack": "^5.90.0",
+    "webpack-cli": "^5.1.4"
+  }
+}

@@ -1,0 +1,61 @@
+import { Renderer } from "@k8slens/extensions";
+import React from "react";
+import { PodVersionsPage, PodVersionsIcon } from "./src/pod-versions-page";
+import { PodContainerVersions } from "./src/pod-details-item";
+
+type Pod = Renderer.K8sApi.Pod;
+
+/**
+ * Pod Versions — OpenLens extension.
+ *
+ * Two extension points (Lens 6.x extension API, @k8slens/extensions):
+ *
+ * 1. `kubeObjectDetailItems` for kind "Pod" (apiVersions ["v1"]): the
+ *    container image versions are injected directly into the native Pod
+ *    details drawer, so they are visible on the Pods screen without
+ *    leaving it.
+ * 2. `clusterPages` + `clusterPageMenus` ("Pods · Versions"): a dedicated
+ *    cluster page listing every pod of the active cluster with the image
+ *    repository and version tag of each container and init container,
+ *    with search and namespace filters.
+ *
+ * Note: the Lens extension API does not allow rewriting the columns of
+ * the built-in Pods list itself, so the versions are surfaced through
+ * these two supported extension points instead.
+ */
+export default class PodVersionsExtension extends Renderer.LensExtension {
+  clusterPages = [
+    {
+      id: "pod-versions",
+      components: {
+        Page: () => <PodVersionsPage extension={this} />,
+      },
+    },
+  ];
+
+  clusterPageMenus = [
+    {
+      target: { pageId: "pod-versions" },
+      title: "Pods · Versions",
+      components: {
+        Icon: PodVersionsIcon,
+      },
+    },
+  ];
+
+  kubeObjectDetailItems = [
+    {
+      kind: "Pod",
+      apiVersions: ["v1"],
+      priority: 10,
+      components: {
+        // The base registration types Details for any KubeObject, so the
+        // props are typed with the base KubeObject here; `kind: "Pod"`
+        // guarantees the object is a Pod at runtime.
+        Details: (props: Renderer.Component.KubeObjectDetailsProps) => (
+          <PodContainerVersions object={props.object as Pod} />
+        ),
+      },
+    },
+  ];
+}
