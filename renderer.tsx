@@ -1,7 +1,6 @@
 import { Renderer } from "@k8slens/extensions";
 import type { KubeObject } from "@k8slens/kube-object";
 import React from "react";
-import { PodVersionsPage, PodVersionsIcon } from "./src/pod-versions-page";
 import { PodContainerVersions } from "./src/pod-details-item";
 import { containersOfPod } from "./src/container-versions-table";
 import {
@@ -32,44 +31,21 @@ function toLensStatus(status: PodVersionStatus | null) {
 /**
  * Pod Versions — OpenLens extension.
  *
- * Three extension points (Lens 6.x extension API, @k8slens/extensions):
+ * Two extension points (Lens 6.x extension API, @k8slens/extensions):
  *
  * 1. `kubeObjectDetailItems` for kind "Pod" (apiVersions ["v1"]): the
  *    container image versions are injected directly into the native Pod
  *    details drawer, so they are visible on the Pods screen without
  *    leaving it.
- * 2. `clusterPages` + `clusterPageMenus` ("Pods · Versions"): a dedicated
- *    cluster page listing every pod of the active cluster with the image
- *    repository and version tag of each container and init container,
- *    with search and namespace filters.
- * 3. `kubeObjectStatusTexts` for kind "Pod": one line per container in
+ * 2. `kubeObjectStatusTexts` for kind "Pod": one line per container in
  *    the Pods list status tooltip, with the short image name and the
  *    version (a warning when the container floats on `latest`).
  *
  * Note: the Lens extension API does not allow rewriting the columns of
  * the built-in Pods list itself, so the versions are surfaced through
- * these three supported extension points instead.
+ * these two supported extension points instead.
  */
 export default class PodVersionsExtension extends Renderer.LensExtension {
-  clusterPages = [
-    {
-      id: "pod-versions",
-      components: {
-        Page: () => <PodVersionsPage extension={this} />,
-      },
-    },
-  ];
-
-  clusterPageMenus = [
-    {
-      target: { pageId: "pod-versions" },
-      title: "Pods · Versions",
-      components: {
-        Icon: PodVersionsIcon,
-      },
-    },
-  ];
-
   kubeObjectDetailItems = [
     {
       kind: "Pod",

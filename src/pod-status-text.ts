@@ -11,7 +11,7 @@ export interface PodVersionStatus {
 /**
  * Maximum number of containers covered by the per-container status lines
  * in the native Pods list. Pods with more containers only show the first
- * ones there; the dedicated "Pods · Versions" page lists them all.
+ * ones there; the Pod details drawer lists them all.
  */
 export const MAX_STATUS_CONTAINERS = 10;
 

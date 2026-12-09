@@ -29,12 +29,6 @@ supported extension points instead:
    `catalog-api-helper 0.209.0` (a warning when the container floats on
    a `latest` tag, a short digest when it is pinned by digest without a
    tag).
-3. **Cluster page "Pods · Versions"** (`clusterPages` +
-   `clusterPageMenus`) — a page in the cluster sidebar listing every pod
-   of the active cluster with its containers' image versions, with a
-   text filter and a namespace picker. The picker is a dropdown with
-   checkboxes: tick several namespaces at once, search them, or use
-   "Select all" / "Clear" (no selection means all namespaces).
 
 ## Install
 
@@ -52,15 +46,14 @@ quit OpenLens and install it manually with this terminal command
 ```bash
 cd "$HOME/Library/Application Support/OpenLens/node_modules"
 rm -rf lens-extension-pod-versions @imifou/lens-extension-pod-versions
-curl -L -o /tmp/lens-pod-versions.tgz https://github.com/imIfOu/lens-extension-pod-versions/releases/download/v0.1.4/lens-extension-pod-versions-0.1.4.tgz
+curl -L -o /tmp/lens-pod-versions.tgz https://github.com/imIfOu/lens-extension-pod-versions/releases/download/v0.1.5/lens-extension-pod-versions-0.1.5.tgz
 mkdir lens-extension-pod-versions
 tar -xzf /tmp/lens-pod-versions.tgz -C lens-extension-pod-versions --strip-components=1
 ls lens-extension-pod-versions/dist
 ```
 
 The last command should list `main.js` and `renderer.js`. Restart
-OpenLens — the "Pods · Versions" page is at the bottom of the cluster
-sidebar.
+OpenLens.
 
 ## Build from source
 
@@ -95,12 +88,11 @@ npm test
 ```
 .
 ├── main.ts                  # Main-process entry point (minimal)
-├── renderer.tsx             # Renderer extension: registers the pages and
-│                            # the Pod detail item
+├── renderer.tsx             # Renderer extension: registers the Pod
+│                            # detail item and the status texts
 ├── src/
 │   ├── image-ref.ts         # Container image reference parser
 │   ├── container-versions-table.tsx  # Shared versions table + tag badges
-│   ├── pod-versions-page.tsx         # "Pods · Versions" cluster page
 │   ├── pod-details-item.tsx          # Pod details drawer section
 │   ├── pod-status-text.ts            # Per-container status lines for the Pods list
 ├── test/
