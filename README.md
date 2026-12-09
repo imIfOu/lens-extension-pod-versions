@@ -1,4 +1,4 @@
-# @imifou/lens-extension-pod-versions
+# lens-extension-pod-versions
 
 An [OpenLens](https://github.com/lensapp/lens) extension that puts container
 image versions front and center on the Pods screen.
@@ -45,21 +45,20 @@ Requires OpenLens 6.5 or later (extension API `@k8slens/extensions`
 paste the package name in the install field:
 
 ```
-@imifou/lens-extension-pod-versions
+lens-extension-pod-versions
 ```
 
 Lens installs it from the npm registry, the same way as
 `@alebcay/openlens-node-pod-menu` or `@nevalla/kube-resource-map`.
 Then restart OpenLens if the extension does not show up right away.
 
-> If you previously installed the unscoped `lens-extension-pod-versions`
-> (versions 0.1.0–0.1.2), uninstall it first: the scoped package is the
-> same extension under its new name, and keeping both would register
-> everything twice.
+> If you manually installed 0.1.3 (published briefly as the scoped
+> `@imifou/lens-extension-pod-versions`), remove that folder first:
+> keeping both would register everything twice.
 
 **Manual install (fallback):** download a release `.tgz`, extract it
 into the Lens extensions directory, then restart OpenLens (or go to
-**Lens → Extensions** and enable `@imifou/lens-extension-pod-versions`):
+**Lens → Extensions** and enable `lens-extension-pod-versions`):
 
 - macOS: `~/Library/Application Support/OpenLens/node_modules/`
 - Linux: `~/.config/Lens/node_modules/`
@@ -67,7 +66,7 @@ into the Lens extensions directory, then restart OpenLens (or go to
 
 ```bash
 cd "/Users/florian/Library/Application Support/OpenLens/node_modules"
-curl -L -o /tmp/lens-pod-versions.tgz https://github.com/imIfOu/lens-extension-pod-versions/releases/download/v0.1.3/imifou-lens-extension-pod-versions-0.1.3.tgz
+curl -L -o /tmp/lens-pod-versions.tgz https://github.com/imIfOu/lens-extension-pod-versions/releases/download/v0.1.4/lens-extension-pod-versions-0.1.4.tgz
 mkdir -p lens-extension-pod-versions
 tar -xzf /tmp/lens-pod-versions.tgz -C lens-extension-pod-versions --strip-components=1
 ```
